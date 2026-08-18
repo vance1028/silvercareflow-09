@@ -1,9 +1,6 @@
 package clock
 
-import (
-	"context"
-	"time"
-)
+import "time"
 
 type Clock interface{ Now() time.Time }
 
@@ -23,11 +20,3 @@ func InWindow(now, start, end time.Time) bool {
 }
 
 func DeadlinePassed(now, deadline time.Time) bool { return now.UTC().After(deadline.UTC()) }
-
-func SleepContext(_ context.Context, delay time.Duration) error {
-	if delay <= 0 {
-		return nil
-	}
-	time.Sleep(delay)
-	return nil
-}
